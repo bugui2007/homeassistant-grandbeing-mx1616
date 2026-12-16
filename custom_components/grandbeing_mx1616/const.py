@@ -1,6 +1,8 @@
-"""Constantes para la matriz de video Grandbeing MX1616."""
+"""Constantes y helpers de dispositivos para la matriz de video Grandbeing MX1616."""
 
 from typing import Final
+
+from homeassistant.helpers.device_registry import DeviceInfo
 
 DOMAIN: Final = "grandbeing_mx1616"
 DEFAULT_HOST: Final = "192.168.80.3"
@@ -36,3 +38,30 @@ OUTPUTS: Final[dict[int, str]] = {
     13: "TVDormitorio2",
     16: "TVDormitorio1",
 }
+
+
+def get_hub_device_info(entry_id: str, host: str) -> DeviceInfo:
+    """Devuelve la información del dispositivo principal (Hub) de la matriz."""
+    return DeviceInfo(
+        identifiers={(DOMAIN, entry_id)},
+        name="Grandbeing MX1616",
+        manufacturer="Grandbeing",
+        model="MX1616 16x16 HDMI Matrix",
+        configuration_url=f"http://{host}",
+    )
+
+
+def get_zone_device_info(
+    entry_id: str, host: str, out_port: int, out_name: str
+) -> DeviceInfo:
+    """Devuelve el sub-dispositivo de zona (via_device) o el Hub si out_port == 0."""
+    if out_port == 0:
+        return get_hub_device_info(entry_id, host)
+
+    return DeviceInfo(
+        identifiers={(DOMAIN, f"{entry_id}_out_{out_port}")},
+        name=out_name,
+        manufacturer="Grandbeing",
+        model="MX1616 Zona de Salida",
+        via_device=(DOMAIN, entry_id),
+    )
