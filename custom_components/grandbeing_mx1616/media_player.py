@@ -9,12 +9,11 @@ from homeassistant.components.media_player import (
     MediaPlayerState,
 )
 from homeassistant.core import HomeAssistant
-from homeassistant.helpers.device_registry import DeviceInfo
 from homeassistant.helpers.entity_platform import AddEntitiesCallback
 from homeassistant.helpers.restore_state import RestoreEntity
 from homeassistant.helpers.update_coordinator import CoordinatorEntity
 
-from .const import DOMAIN, INPUTS, OUTPUTS
+from .const import INPUTS, OUTPUTS, get_zone_device_info
 from .coordinator import GrandbeingConfigEntry, GrandbeingCoordinator
 
 
@@ -48,17 +47,13 @@ class GrandbeingOutputMediaPlayer(
         out_port: int,
         out_name: str,
     ) -> None:
-        """Inicializa el media_player de salida."""
+        """Inicializa el media_player de salida asociado a su sub-dispositivo."""
         super().__init__(coordinator)
         self._out_port = out_port
-        self._attr_name = f"Matriz {out_name}"
+        self._attr_name = out_name if out_port == 0 else "TV"
         self._attr_unique_id = f"{coordinator.entry.entry_id}_mp_out_{out_port}"
-        self._attr_device_info = DeviceInfo(
-            identifiers={(DOMAIN, coordinator.entry.entry_id)},
-            name="Grandbeing MX1616",
-            manufacturer="Grandbeing",
-            model="MX1616 16x16 HDMI Matrix",
-            configuration_url=f"http://{coordinator.host}",
+        self._attr_device_info = get_zone_device_info(
+            coordinator.entry.entry_id, coordinator.host, out_port, out_name
         )
 
     async def async_added_to_hass(self) -> None:
