@@ -1,4 +1,4 @@
-"""Entidades Media Player para control estándar y por voz de la matriz MX1616."""
+"""Entidades Media Player para las 16 salidas independientes de la matriz MX1616."""
 
 from __future__ import annotations
 
@@ -13,7 +13,7 @@ from homeassistant.helpers.entity_platform import AddEntitiesCallback
 from homeassistant.helpers.restore_state import RestoreEntity
 from homeassistant.helpers.update_coordinator import CoordinatorEntity
 
-from .const import INPUTS, OUTPUTS, get_zone_device_info
+from .const import INPUTS, OUTPUTS, get_output_device_info
 from .coordinator import GrandbeingConfigEntry, GrandbeingCoordinator
 
 
@@ -33,7 +33,7 @@ async def async_setup_entry(
 class GrandbeingOutputMediaPlayer(
     CoordinatorEntity[GrandbeingCoordinator], MediaPlayerEntity, RestoreEntity
 ):
-    """Representa una salida de video de la matriz como un televisor estándar."""
+    """Representa una salida HDMI de la matriz como un televisor independiente."""
 
     _attr_has_entity_name = True
     _attr_device_class = MediaPlayerDeviceClass.TV
@@ -47,12 +47,12 @@ class GrandbeingOutputMediaPlayer(
         out_port: int,
         out_name: str,
     ) -> None:
-        """Inicializa el media_player de salida asociado a su sub-dispositivo."""
+        """Inicializa el media_player de salida en su propio sub-dispositivo."""
         super().__init__(coordinator)
         self._out_port = out_port
         self._attr_name = out_name if out_port == 0 else "TV"
         self._attr_unique_id = f"{coordinator.entry.entry_id}_mp_out_{out_port}"
-        self._attr_device_info = get_zone_device_info(
+        self._attr_device_info = get_output_device_info(
             coordinator.entry.entry_id, coordinator.host, out_port, out_name
         )
 
