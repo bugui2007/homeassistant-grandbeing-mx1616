@@ -5,11 +5,10 @@ from __future__ import annotations
 from homeassistant.components.sensor import SensorEntity
 from homeassistant.const import EntityCategory
 from homeassistant.core import HomeAssistant
-from homeassistant.helpers.device_registry import DeviceInfo
 from homeassistant.helpers.entity_platform import AddEntitiesCallback
 from homeassistant.helpers.update_coordinator import CoordinatorEntity
 
-from .const import DOMAIN, OUTPUTS
+from .const import OUTPUTS, get_hub_device_info
 from .coordinator import GrandbeingConfigEntry, GrandbeingCoordinator
 
 
@@ -35,14 +34,10 @@ class _GrandbeingBaseSensor(CoordinatorEntity[GrandbeingCoordinator], SensorEnti
     _attr_has_entity_name = True
 
     def __init__(self, coordinator: GrandbeingCoordinator) -> None:
-        """Inicializa información común del dispositivo."""
+        """Inicializa información común del dispositivo principal."""
         super().__init__(coordinator)
-        self._attr_device_info = DeviceInfo(
-            identifiers={(DOMAIN, coordinator.entry.entry_id)},
-            name="Grandbeing MX1616",
-            manufacturer="Grandbeing",
-            model="MX1616 16x16 HDMI Matrix",
-            configuration_url=f"http://{coordinator.host}",
+        self._attr_device_info = get_hub_device_info(
+            coordinator.entry.entry_id, coordinator.host
         )
 
 
