@@ -64,12 +64,14 @@ class GrandbeingCoordinator(DataUpdateCoordinator[dict[int, str]]):
                 else:
                     parsed[out_port] = f"Entrada {in_port}"
 
-        # Si todas las salidas activas comparten la misma fuente, reflejarlo en 'Todos los TVs' (0)
+        # Si las 16 salidas comparten la misma fuente, reflejarlo en 'Todos los TVs' (0)
         active_values = {
             parsed[p] for p in OUTPUTS if p != 0 and p in parsed
         }
-        if len(active_values) == 1:
+        if len(active_values) == 1 and len([p for p in OUTPUTS if p != 0 and p in parsed]) == 16:
             parsed[0] = next(iter(active_values))
+        elif 0 in parsed:
+            parsed.pop(0)
 
         return parsed
 
@@ -119,7 +121,6 @@ class GrandbeingCoordinator(DataUpdateCoordinator[dict[int, str]]):
                         new_data[port] = fallback_source
                 else:
                     new_data[fallback_out] = fallback_source
-                    new_data[0] = fallback_source
 
             self.last_command = cmd_label
             self.connection_status = "Conectado"
