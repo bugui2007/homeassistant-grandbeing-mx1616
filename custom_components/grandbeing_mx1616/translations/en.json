@@ -1,0 +1,16 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Connect Grandbeing MX1616",
+        "description": "Enter the local IP address of your HDMI video matrix.",
+        "data": {
+          "host": "IP Address"
+        }
+      }
+    },
+    "abort": {
+      "already_configured": "This Grandbeing MX1616 matrix is already configured."
+    }
+  }
+}

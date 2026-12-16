@@ -1,0 +1,11 @@
+{
+  "domain": "grandbeing_mx1616",
+  "name": "Grandbeing MX1616 Video Matrix",
+  "codeowners": [],
+  "config_flow": true,
+  "documentation": "https://home-assistant.io",
+  "integration_type": "device",
+  "iot_class": "local_push",
+  "requirements": [],
+  "version": "2.0.0"
+}
