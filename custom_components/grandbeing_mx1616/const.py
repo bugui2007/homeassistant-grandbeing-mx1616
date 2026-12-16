@@ -63,10 +63,10 @@ def get_hub_device_info(entry_id: str, host: str) -> DeviceInfo:
     )
 
 
-def get_zone_device_info(
+def get_output_device_info(
     entry_id: str, host: str, out_port: int, out_name: str
 ) -> DeviceInfo:
-    """Devuelve el sub-dispositivo independiente para cada salida (1-16) o el Hub (0)."""
+    """Sub-dispositivo independiente para cada Salida (1-16) o el Hub (0)."""
     if out_port == 0:
         return get_hub_device_info(entry_id, host)
 
@@ -75,5 +75,18 @@ def get_zone_device_info(
         name=out_name,
         manufacturer="Grandbeing",
         model="MX1616 Salida HDMI",
+        via_device=(DOMAIN, entry_id),
+    )
+
+
+def get_input_device_info(
+    entry_id: str, in_port: int, in_name: str
+) -> DeviceInfo:
+    """Sub-dispositivo independiente para cada Entrada (1-16)."""
+    return DeviceInfo(
+        identifiers={(DOMAIN, f"{entry_id}_in_{in_port}")},
+        name=in_name,
+        manufacturer="Grandbeing",
+        model="MX1616 Entrada HDMI",
         via_device=(DOMAIN, entry_id),
     )
