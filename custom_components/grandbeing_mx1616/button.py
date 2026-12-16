@@ -5,11 +5,10 @@ from __future__ import annotations
 from homeassistant.components.button import ButtonEntity
 from homeassistant.const import EntityCategory
 from homeassistant.core import HomeAssistant
-from homeassistant.helpers.device_registry import DeviceInfo
 from homeassistant.helpers.entity_platform import AddEntitiesCallback
 from homeassistant.helpers.update_coordinator import CoordinatorEntity
 
-from .const import DOMAIN
+from .const import get_hub_device_info
 from .coordinator import GrandbeingConfigEntry, GrandbeingCoordinator
 
 
@@ -35,12 +34,8 @@ class GrandbeingSyncButton(CoordinatorEntity[GrandbeingCoordinator], ButtonEntit
         """Inicializa el botón."""
         super().__init__(coordinator)
         self._attr_unique_id = f"{coordinator.entry.entry_id}_sync_button"
-        self._attr_device_info = DeviceInfo(
-            identifiers={(DOMAIN, coordinator.entry.entry_id)},
-            name="Grandbeing MX1616",
-            manufacturer="Grandbeing",
-            model="MX1616 16x16 HDMI Matrix",
-            configuration_url=f"http://{coordinator.host}",
+        self._attr_device_info = get_hub_device_info(
+            coordinator.entry.entry_id, coordinator.host
         )
 
     async def async_press(self) -> None:
